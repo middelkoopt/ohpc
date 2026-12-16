@@ -14,6 +14,12 @@
 {% include "provisioner/openchami/pre-boot-verify.md.j2" %}
 
 {% include "boot/boot-computes.md.j2" %}
+
+{# The head installs the development components while the computes boot: nothing in them needs
+   the computes (they go to /opt/ohpc on the head, which the computes mount), so the boot wait
+   overlaps the installs instead of idling the head. #}
+{% include "chapters/dev-tools.md.j2" %}
+
 {% include "boot/wait.md.j2" %}
 {% include "provisioner/openchami/wait.md.j2" %}
 

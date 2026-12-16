@@ -6,7 +6,9 @@
 {% include "chapters/provisioner-" ~ provisioner ~ ".md.j2" %}
 {% include "chapters/customize.md.j2" %}
 {% include "chapters/deploy-" ~ provisioner ~ ".md.j2" %}
+{% if provisioner != "openchami" %}{# openchami installs them while its computes boot (deploy-openchami) #}
 {% include "chapters/dev-tools.md.j2" %}
+{% endif %}
 {% include "chapters/post.md.j2" %}
 {% include "chapters/test.md.j2" %}
 {% include "chapters/appendices.md.j2" %}
